@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>GIF 下載器</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <h1 id="title">尋找動圖中…</h1>
+  <button id="all" hidden>全部下載</button>
+</header>
+<main id="list"></main>
+<p id="empty" hidden></p>
+<details>
+  <summary>轉檔設定</summary>
+  <label>寬度上限
+    <select id="maxWidth"><option value="320">320 px</option><option value="480">480 px</option><option value="640">640 px</option><option value="960">960 px</option><option value="0">原始大小</option></select>
+  </label>
+  <label>每秒格數
+    <select id="fps"><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="33">33</option></select>
+  </label>
+  <label>影片最長擷取
+    <select id="maxSeconds"><option value="10">10 秒</option><option value="30">30 秒</option><option value="60">60 秒</option></select>
+  </label>
+  <label>滑鼠移到動圖時顯示按鈕 <input type="checkbox" id="hoverButton"></label>
+  <p class="note">原本就是 GIF 的檔案會原樣下載，不受這些設定影響。</p>
+</details>
+<script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "GIF 下載器",
+  "version": "1.0.0",
+  "description": "下載任何網站的 GIF。被網站轉成影片（Facebook、X 等）或 WebP 的動圖，也會直接存成真正的 GIF。",
+  "minimum_chrome_version": "116",
+  "permissions": ["downloads", "contextMenus", "offscreen", "storage", "scripting", "declarativeNetRequestWithHostAccess"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["sniff.js", "gif-encoder.js", "content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "GIF 下載器" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}
